@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Story Preview | Dynamic Story Engine</title>
+
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/reader.css">
+    <style>
+        html, body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e2e8f0 100%);
+            font-family: var(--font-ui, sans-serif);
+        }
+
+        body > main {
+            flex: 1 0 auto;
+        }
+
+        .preview-footer {
+            margin-top: auto;
+            width: 100%;
+            background: #ffffff !important;
+            border-top: 3px solid #000 !important;
+            padding: 20px 24px !important;
+            text-align: center;
+            font-weight: 800;
+            font-size: 13.5px;
+            font-family: var(--font-ui, sans-serif);
+            color: #0f172a;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+            box-sizing: border-box;
+        }
+
+        /* Fix character tag pills spacing */
+        .char-pill {
+            display: inline-block;
+            background: #f1f5f9;
+            border: 1.5px solid #000;
+            border-radius: 100px;
+            padding: 3px 12px;
+            font-weight: 700;
+            font-size: 12px;
+            color: #0f172a;
+            box-shadow: 1.5px 1.5px 0px #000;
+        }
+
+        .scene-title-heading {
+            font-family: var(--font-display, sans-serif);
+            font-size: clamp(26px, 4vw, 36px);
+            letter-spacing: 0.5px;
+            line-height: 1.25;
+            margin: 12px 0 16px;
+            color: #0f172a;
+            word-break: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Rolling Announcement Ticker -->
+    <div class="marquee-strip">
+        <div class="marquee-content">
+            👑 ADMIN STORY PREVIEW &bull; TEST BRANCHING PATHS &bull; VALIDATE SCENE EDGES &bull; SIMULATE READER EXPERIENCE &bull;&nbsp;
+            👑 ADMIN STORY PREVIEW &bull; TEST BRANCHING PATHS &bull; VALIDATE SCENE EDGES &bull; SIMULATE READER EXPERIENCE &bull;&nbsp;
+        </div>
+    </div>
+
+    <!-- Admin Navigation Header -->
+    <header class="navbar">
+        <div class="logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: sub; margin-right: 6px;">
+                <circle cx="4" cy="12" r="3" fill="currentColor"/>
+                <path d="M7 12H13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M7 12C10 12 11 5 14 5H17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M7 12C10 12 11 19 14 19H17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="18" cy="5" r="2.5" fill="currentColor"/>
+                <circle cx="15" cy="12" r="2.5" fill="currentColor"/>
+                <circle cx="18" cy="19" r="2.5" fill="currentColor"/>
+            </svg>
+            <span>ADMIN PREVIEW</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="admin.html" class="nav-pill">← Back to Dashboard</a></li>
+            <li><button id="editStoryBtn" class="nav-pill" style="background: var(--color-sunburst); font-weight: 800; cursor: pointer;">✏️ Edit in Builder</button></li>
+            <li id="navAuthContainer">
+                <!-- User Profile Dropdown Menu -->
+            </li>
+        </ul>
+    </header>
+
+    <main class="reader-container" style="padding: 24px 20px; box-sizing: border-box; width: 100%; max-width: 1000px; margin: 16px auto;">
+        <!-- Compact Story Control & Switcher Bar -->
+        <section id="storyHeader" style="margin-bottom: 20px; width: 100%;">
+            <div style="background: #ffffff; border: 3px solid #000; border-radius: 100px; padding: 10px 24px; box-shadow: 4px 4px 0px #000; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+                <div id="previewStoryMeta" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <!-- Title & Author injected dynamically -->
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-left: auto;">
+                    <label for="storySelector" style="font-size: 12px; font-weight: 900; text-transform: uppercase; color: #475569; white-space: nowrap;">📖 Preview Story:</label>
+                    <select id="storySelector" style="padding: 7px 18px; border: 2.5px solid #000; border-radius: 100px; font-weight: 800; font-size: 13px; background: #eff6ff; color: #0f172a; cursor: pointer; outline: none; box-shadow: 2px 2px 0px #000;">
+                        <!-- Options injected dynamically -->
+                    </select>
+                    <button type="button" onclick="restartPreview()" class="secondary-btn" style="padding: 7px 18px; font-size: 12.5px; font-weight: 800; border-radius: 100px; box-shadow: 2px 2px 0px #000;">🔄 Restart</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Scene Card & Choices -->
+        <section id="sceneContainer" style="width: 100%;">
+            <!-- Dynamically injected -->
+        </section>
+
+        <section id="choicesContainer" style="width: 100%;">
+            <!-- Dynamically injected -->
+        </section>
+
+        <div id="traversalPath" style="margin-top: 24px; width: 100%;">
+            <!-- Path history badge steps -->
+        </div>
+    </main>
+
+    <footer class="preview-footer">
+        Dynamic Story Engine &bull; Admin Story Preview Mode
+    </footer>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/preview.js"></script>
+</body>
+
+</html>
